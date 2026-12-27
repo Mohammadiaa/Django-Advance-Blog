@@ -1,7 +1,7 @@
-from rest_framework import generics
-from .serializers import RegistrationSerializer
 from rest_framework import generics, status
 from rest_framework.response import Response
+from .serializers import RegistrationSerializer
+
 
 class RegistrationApiView(generics.GenericAPIView):
     serializer_class = RegistrationSerializer
@@ -11,7 +11,11 @@ class RegistrationApiView(generics.GenericAPIView):
 
         if serializer.is_valid():
             serializer.save()
+
             data = {
                 'email': serializer.validated_data['email']
             }
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
+
+            return Response(data, status=status.HTTP_201_CREATED)
+
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
